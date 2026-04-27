@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "inspiration/reference/tattoo.md",
+    "inspiration/reference/zine.md",
+    "inspiration/reference/classic-art.md",
+    "inspiration/reference/street-and-vernacular.md",
+    "inspiration/reference/architecture-and-space.md",
+    "inspiration/reference/fashion-and-textile.md",
+    "inspiration/reference/film-and-photography.md",
+    "inspiration/reference/music-and-album-art.md",
+    "inspiration/reference/craft-and-maker.md",
+    "inspiration/reference/signage-and-wayfinding.md",
+    "inspiration/antipatterns/bad-inspiration.md",
+    "templates/claude-code-design-doc.md"
+  ]
+}
