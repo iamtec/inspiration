@@ -1,26 +1,28 @@
 # Inspiration Sources
 
-Add your sources below — one per line. You can use any of these formats:
+Drop your sources here — one per line. You can also drop images directly into this `input/` folder.
+Then just run `/batch` with no arguments.
 
-## Simple (just the name or URL)
+## Formats
+
+Simple (just the name or URL):
 ```
 Sailor Jerry flash sheets
 https://www.moma.org/collection/works/79802
-/path/to/saved/image.jpg
 ```
 
-## Annotated (with domain and what caught your eye)
+Annotated (with domain and what caught your eye):
 ```
 Sailor Jerry flash sheets | tattoo | the line weight hierarchy
 Sniffin' Glue #1 | zine | the urgency, the typewriter text
-Caravaggio - The Calling of Saint Matthew | classic art | the beam of light as hierarchy
-Tokyo Metro wayfinding | signage | four languages, zero confusion
 ```
 
-## Your sources
+You can have multiple .md or .txt files in this folder — `/batch` reads them all.
+You can also drop .jpg, .png, .webp images here — `/batch` processes those too.
 
-<!-- Replace everything below with your actual list. Delete these comments. -->
-<!-- Run: /batch input/sources.md -->
+## Sources
+
+<!-- Replace everything below with your actual list. -->
 
 Sailor Jerry flash sheets | tattoo | bold outlines that read across the room
 Horiyoshi III bodysuits | tattoo | negative space as composition

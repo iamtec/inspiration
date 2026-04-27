@@ -2,30 +2,44 @@
 description: Process a batch of inspiration sources — artists, URLs, images, or a list file — and extract taste patterns across all of them
 ---
 
-The user wants to process multiple inspiration sources at once: $ARGUMENTS
+The user wants to process multiple inspiration sources at once.
 
-They might provide:
-- A list of artist names, works, or URLs pasted directly
-- A path to a text file containing a list (one per line)
-- A path to a directory of images
-- A mix of all of the above
+Additional arguments (if any): $ARGUMENTS
 
-Your job is to process ALL of them efficiently, extract the transferable principles from each, then cross-reference across the entire batch to find the real patterns — the things that show up across multiple sources. Those patterns are the user's actual taste, not any single source's contribution.
+## Default behavior
+
+**If no arguments are provided, process everything in the `input/` directory.** Glob for all files:
+- `input/**/*.md` — read as source lists (one source per line, skip comments and blank lines)
+- `input/**/*.txt` — same as above
+- `input/**/*.csv` — parse as CSV
+- `input/**/*.jpg`, `input/**/*.jpeg`, `input/**/*.png`, `input/**/*.webp`, `input/**/*.gif` — process as images
+- `input/**/*.url`, `input/**/*.webloc` — extract URLs and fetch
+
+Process ALL of it. The user shouldn't have to specify paths — they just drop files and images into `input/` and run `/batch`.
+
+If arguments ARE provided, they override the default:
+- A specific file path → process that file
+- A specific directory path → process that directory
+- A pasted list of names/URLs → process those directly
+
+Your job is to process ALL sources efficiently, extract the transferable principles from each, then cross-reference across the entire batch to find the real patterns — the things that show up across multiple sources. Those patterns are the user's actual taste, not any single source's contribution.
 
 ## Process
 
 ### 1. Parse the input
 
-Figure out what you're working with:
-- If it's a file path ending in `.txt`, `.md`, or `.csv` — read it, treat each line as a source
-- If it's a directory path — glob for images (`*.jpg`, `*.png`, `*.webp`, `*.gif`) and process each
-- If it's a pasted list — split by newlines or commas
-- If it's a mix — handle each item by type
+Scan the `input/` directory (or the provided path/list):
 
-For each item, classify it:
+```bash
+# Default: glob everything in input/
+ls input/
+```
+
+For each item found, classify it:
+- **Markdown/text file** → read it, treat each non-blank, non-comment line as a source
+- **Image file** → read the image directly
 - **URL** → fetch with WebFetch
-- **Image file path** → read the image directly
-- **Artist/work name** → use your knowledge + the domain reference guides
+- **Artist/work name** (from a list file) → use your knowledge + the domain reference guides
 - **Vague description** → do your best, flag uncertainty
 
 ### 2. Read context
